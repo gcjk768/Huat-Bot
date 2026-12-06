@@ -45,7 +45,7 @@ def test_commands_resend_saved_messages_in_own_topic_only(tmp_path):
 def test_buttons_are_whitelisted_and_always_answered(tmp_path):
     vault = _vault(tmp_path)
     listener.save_last_messages(vault, ["one", "two"])
-    q = {"id": "9", "data": "huatnext", "message": {"chat": {"id": -1001}, "message_thread_id": <THREAD_ID>}}
+    q = {"id": "9", "data": "huatnext", "message": {"chat": {"id": -1001}, "message_thread_id": 77}}
     cmd, sent, answered = _run({"callback_query": q}, vault)
     assert cmd == "huatnext" and len(sent) == 1 and answered == [""]
     cmd, sent, answered = _run({"callback_query": {**q, "data": "run_paid_thing"}}, vault)
