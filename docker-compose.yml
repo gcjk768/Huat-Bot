@@ -19,6 +19,7 @@ services:
     # Dockge Start/Update rebuilds from the code on disk instead of reusing the old image
     pull_policy: build
     container_name: huat-bot
+    mem_limit: 1g              # a runaway process cannot starve the NAS (2026-12-06)
     restart: unless-stopped
     # tini as PID 1: forwards stop signals and reaps child processes (claude -p)
     init: true
